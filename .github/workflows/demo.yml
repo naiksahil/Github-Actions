@@ -16,7 +16,6 @@ jobs:
       - name: Test code
         run: npm run test
   build:
-    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Get code
@@ -25,8 +24,12 @@ jobs:
         run: npm ci
       - name: Build website
         run: npm run build
+      - name: artifcatory
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifcat
+          path: /artifcat
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Deploy
