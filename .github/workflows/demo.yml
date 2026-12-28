@@ -39,5 +39,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: artifcat
+      - name: displying the content
+        run: ls
       - name: Deploy
         run: echo "Deploying..."
