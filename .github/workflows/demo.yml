@@ -35,5 +35,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Downloading the artifcat
+        uses: actions/download-artifact@v8
+        with:
+          name: artifcat
       - name: Deploy
         run: echo "Deploying..."
